@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALMA TOP GO - Barcelona B2B Wholesale</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .8; }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.6) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-neutral-950 text-white min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+export default function AlmaTopGoWebsite() {
+  const weeklyHotItems = [
+    {
+      title: '铁丝浸塑衣架 SET-10',
+      tag: '门店高频百货',
+      appCategory: '22.3 乐玛-衣架·衣夹',
+      ref: 'REF:0563 GRUESO',
+      sku: '8603386005632',
+      packageInfo: '包装数:24 / 装箱数:24',
+      euPrice: '1.283�',
+      oldPrice: '1.35�',
+      highlight: '-5%',
+      desc: '黑白灰三色可选，百货店和家居区都容易走量，适合做常备陈列。',
+    },
+    {
+      title: '女士花园拖鞋 混色',
+      tag: '夏季流量款',
+      appCategory: '21.2 乐玛凉拖',
+      ref: '女款 0613',
+      sku: '8603386006134',
+      packageInfo: '包装数:60 / 装箱数:60',
+      euPrice: '1.99�',
+      oldPrice: '',
+      highlight: '热卖',
+      desc: '多色多码搭配，适合春夏季节门店摆放，视觉吸引力强，容易带动冲动购买。',
+    },
+    {
+      title: '加厚透明真空袋 68×98CM',
+      tag: '收纳热卖品',
+      appCategory: '22.1 乐玛-真空袋',
+      ref: 'BOLSA AL VACIO',
+      sku: '8603386004604',
+      packageInfo: '包装数:12 / 装箱数:144',
+      euPrice: '0.665�',
+      oldPrice: '0.70�',
+      highlight: '-5%',
+      desc: '收纳类产品适合家庭客户和换季需求，价格敏感但很容易形成走量。',
+    },
+    {
+      title: '热敏纸 / 收银纸 70G 80×80MM',
+      tag: '店铺刚需耗材',
+      appCategory: '01 乐玛必点流量特价选品',
+      ref: 'ROLLO TERMICO',
+      sku: '8603386005762',
+      packageInfo: '包装数:50 / 装箱数:50',
+      euPrice: '0.50�',
+      oldPrice: '超出部分 0.65',
+      highlight: '1000以上订单 / 限购1箱',
+      desc: '收银耗材属于门店刚需，复购稳定，非常适合吸引客户进入 APP 补货。',
+    },
+    {
+      title: '3卷印花垃圾袋 2+1',
+      tag: '低价引流款',
+      appCategory: '01 乐玛必点流量特价选品',
+      ref: '3PCS BOLSITA HIGIENICA',
+      sku: '8603386005885',
+      packageInfo: '包装数:12 / 装箱数:144',
+      euPrice: '0.237�',
+      oldPrice: '0.25�',
+      highlight: '-5%',
+      desc: '低单价、易消耗、门店高频补货，适合做流量款和搭配销售。',
+    },
+  ];
+
+  const reasons = [
+    '每周更新真实流量商品',
+    '针对巴塞罗那华人百元店客户',
+    '先看本周特价，再去 APP 下单',
+    '适合补货 / 引流 / 走量 / 季节陈列',
+  ];
+
+  const categories = [
+    '衣架衣夹',
+    '凉拖鞋类',
+    '收纳用品',
+    '收银耗材',
+    '垃圾袋日耗',
+    '流量特价选品',
+  ];
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-white selection:bg-white selection:text-black">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-sm font-black text-black">
+              A
+            </div>
+            <div>
+              <div className="text-xs uppercase tracking-[0.25em] text-white/45">Barcelona B2B</div>
+              <div className="text-lg font-semibold tracking-[0.2em]">ALMA TOP GO</div>
+            </div>
+          </div>
+
+          <nav className="hidden items-center gap-8 text-sm text-white/70 md:flex">
+            <a href="#weekly" className="transition hover:text-white">本周爆款</a>
+            <a href="#categories" className="transition hover:text-white">选品分类</a>
+            <a href="#why" className="transition hover:text-white">为什么选我们</a>
+            <a href="#order" className="transition hover:text-white">如何下单</a>
+          </nav>
+
+          <a
+            href="https://almatopgo.app"
+            className="rounded-2xl border border-white/15 bg-white px-4 py-2 text-sm font-semibold text-black transition hover:scale-[1.02]"
+          >
+            打开 APP
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.16),transparent_28%),radial-gradient(circle_at_80%_20%,rgba(115,115,255,0.22),transparent_26%),radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.08),transparent_30%)]" />
+          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:px-8 lg:py-28">
+            <div className="relative z-10">
+              <div className="mb-5 inline-flex rounded-full border border-orange-400/20 bg-orange-400/10 px-4 py-2 text-xs uppercase tracking-[0.25em] text-orange-200">
+                Weekly Hot Products For Chinese Variety Stores In Barcelona
+              </div>
+              <h1 className="max-w-3xl text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl lg:text-7xl">
+                巴塞罗那华人百货店
+                <span className="mt-2 block text-white/65">每周流量爆款推荐</span>
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
+                这里不是普通零售网站，而是专门给巴塞罗那华人百元店、百货店和批发客户看的爆款展示页。
+                先看本周哪些商品有流量、有利润、适合走量，然后直接去 ALMA TOP GO APP 下单即可。
+              </p>
+
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="#weekly"
+                  className="rounded-2xl bg-white px-6 py-3 text-center text-sm font-semibold text-black transition hover:scale-[1.02]"
+                >
+                  查看本周爆款
+                </a>
+                <a
+                  href="https://almatopgo.app"
+                  className="rounded-2xl border border-white/15 bg-white/5 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10"
+                >
+                  去 ALMA TOP GO APP 下单
+                </a>
+              </div>
+
+              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {reasons.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-sm text-white/75 backdrop-blur"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-10">
+              <div className="relative mx-auto max-w-xl rounded-[2rem] border border-white/10 bg-white/5 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
+                <div className="rounded-[1.5rem] border border-white/10 bg-neutral-900 p-5">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <div className="text-xs uppercase tracking-[0.25em] text-white/45">This Week</div>
+                      <div className="mt-1 text-xl font-semibold">爆款选品预览</div>
+                    </div>
+                    <div className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">
+                      Weekly Update
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4">
+                    <div className="rounded-[1.5rem] bg-gradient-to-br from-white to-white/50 p-6 text-black">
+                      <div className="text-sm font-medium uppercase tracking-[0.2em] text-black/50">ALMA TOP GO</div>
+                      <div className="mt-3 text-3xl font-black leading-tight">
+                        看流量商品
+                        <br />
+                        去 APP 下单
+                      </div>
+                      <div className="mt-4 inline-flex rounded-full bg-black px-4 py-2 text-sm font-semibold text-white">
+                        B2B 批发引流页
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                        <div className="text-3xl font-black">TOP 10</div>
+                        <div className="mt-2 text-sm text-white/65">每周精选更容易卖动的引流商品。</div>
+                      </div>
+                      <div className="rounded-[1.5rem] border border-white/10 bg-white/5 p-5">
+                        <div className="text-3xl font-black">APP</div>
+                        <div className="mt-2 text-sm text-white/65">看完爆款，直接进入 ALMA TOP GO 下单。</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="weekly" className="mx-auto max-w-7xl px-6 py-8 lg:px-8 lg:py-16">
+          <div className="mb-10 flex items-end justify-between gap-6">
+            <div>
+              <div className="text-sm uppercase tracking-[0.25em] text-orange-200/80">Weekly Hot Picks</div>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">?? 本周爆款</h2>
+              <p className="mt-3 max-w-2xl text-base leading-8 text-white/65">
+                下面这批已经替换成真实商品示例：衣架、凉拖、真空袋、热敏纸、垃圾袋。客户看完本周推荐后，直接去 ALMA TOP GO APP 下单即可。
+              </p>
+            </div>
+            <a
+              href="https://almatopgo.app"
+              className="hidden rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 md:inline-flex"
+            >
+              进入 APP
+            </a>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {weeklyHotItems.map((item, index) => (
+              <div
+                key={item.title}
+                className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 shadow-lg shadow-black/20 transition hover:-translate-y-1 hover:bg-white/[0.06]"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="inline-flex rounded-full border border-orange-400/20 bg-orange-400/10 px-3 py-1 text-xs text-orange-200">
+                      TOP {index + 1} · {item.tag}
+                    </div>
+                    <h3 className="mt-4 text-2xl font-semibold">{item.title}</h3>
+                    <div className="mt-2 text-sm text-white/45">{item.appCategory}</div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-right">
+                    <div className="text-xs uppercase tracking-[0.2em] text-white/40">活动信息</div>
+                    <div className="mt-1 text-sm font-semibold text-white">{item.highlight}</div>
+                  </div>
+                </div>
+
+                <div className="mt-5 rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-5">
+                  <div className="text-xs uppercase tracking-[0.2em] text-white/35">Product Snapshot</div>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                      <div className="text-sm text-white/45">产品标识</div>
+                      <div className="mt-2 text-lg font-bold">{item.ref}</div>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                      <div className="text-sm text-white/45">SKU</div>
+                      <div className="mt-2 text-lg font-bold">{item.sku}</div>
+                    </div>
+                  </div>
+                  <div className="mt-3 rounded-2xl border border-dashed border-white/10 bg-white/5 px-4 py-3 text-sm text-white/60">
+                    已收到该商品图片，可继续升级为真实图片展示版。
+                  </div>
+                </div>
+
+                <p className="mt-5 text-base leading-8 text-white/65">{item.desc}</p>
+
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div className="text-xs uppercase tracking-[0.2em] text-white/40">APP 批发价</div>
+                    <div className="mt-2 text-xl font-bold">{item.euPrice}</div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                    <div className="text-xs uppercase tracking-[0.2em] text-white/40">补充信息</div>
+                    <div className="mt-2 text-sm font-semibold text-white">{item.oldPrice || '当前展示价'}</div>
+                  </div>
+                </div>
+
+                <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-white/65">
+                  {item.packageInfo}
+                </div>
+
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="https://almatopgo.app"
+                    className="rounded-2xl bg-white px-5 py-3 text-center text-sm font-semibold text-black transition hover:scale-[1.02]"
+                  >
+                    去 APP 下单
+                  </a>
+                  <a
+                    href="#order"
+                    className="rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    查看下单说明
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="categories" className="mx-auto max-w-7xl px-6 py-8 lg:px-8 lg:py-16">
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 lg:p-10">
+            <div className="text-sm uppercase tracking-[0.25em] text-white/45">Categories</div>
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">适合华人百货店的热卖分类</h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {categories.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-2xl border border-white/10 bg-white/5 px-5 py-5 text-base font-medium text-white/80"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="why" className="mx-auto max-w-7xl px-6 py-8 lg:px-8 lg:py-16">
+          <div className="grid gap-6 lg:grid-cols-3">
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/45">01</div>
+              <h3 className="mt-4 text-2xl font-semibold">每周更新流量商品</h3>
+              <p className="mt-3 text-base leading-8 text-white/65">
+                不让客户自己慢慢找货，而是直接看到本周更值得进的商品，提升下单效率。
+              </p>
+            </div>
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/45">02</div>
+              <h3 className="mt-4 text-2xl font-semibold">针对巴塞罗那华人百元店</h3>
+              <p className="mt-3 text-base leading-8 text-white/65">
+                页面内容、选品逻辑和文案都围绕本地华人百货店客户，更容易理解，也更容易成交。
+              </p>
+            </div>
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7">
+              <div className="text-sm uppercase tracking-[0.25em] text-white/45">03</div>
+              <h3 className="mt-4 text-2xl font-semibold">看完商品，直接去 APP 下单</h3>
+              <p className="mt-3 text-base leading-8 text-white/65">
+                网站负责展示爆款和引流，真正的采购动作统一沉淀到 ALMA TOP GO APP 完成。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="order" className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-20">
+          <div className="rounded-[2.25rem] border border-white/10 bg-white px-8 py-10 text-black shadow-2xl shadow-white/10 lg:px-12 lg:py-14">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <div className="text-sm uppercase tracking-[0.25em] text-black/45">How To Order</div>
+                <h2 className="mt-3 text-3xl font-black sm:text-4xl">看完流量商品后，请到 ALMA TOP GO APP 下单</h2>
+                <p className="mt-4 max-w-3xl text-base leading-8 text-black/65">
+                  本页面主要用于展示本周爆款、热门引流商品和建议进货方向。客户浏览完商品后，
+                  点击按钮进入 ALMA TOP GO APP，即可完成选货和下单流程。
+                </p>
+                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-black/10 bg-black/5 p-4">
+                    <div className="text-sm font-semibold">第一步</div>
+                    <div className="mt-2 text-sm text-black/65">查看本周推荐商品</div>
+                  </div>
+                  <div className="rounded-2xl border border-black/10 bg-black/5 p-4">
+                    <div className="text-sm font-semibold">第二步</div>
+                    <div className="mt-2 text-sm text-black/65">点击按钮进入 APP</div>
+                  </div>
+                  <div className="rounded-2xl border border-black/10 bg-black/5 p-4">
+                    <div className="text-sm font-semibold">第三步</div>
+                    <div className="mt-2 text-sm text-black/65">在 ALMA TOP GO 完成下单</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a
+                  href="https://almatopgo.app"
+                  className="rounded-2xl bg-black px-6 py-3 text-center text-sm font-semibold text-white transition hover:scale-[1.02]"
+                >
+                  打开 ALMA TOP GO APP
+                </a>
+                <a
+                  href="#weekly"
+                  className="rounded-2xl border border-black/10 px-6 py-3 text-center text-sm font-semibold text-black transition hover:bg-black/5"
+                >
+                  返回本周爆款
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-white/40 lg:px-8">
+        ? 2026 ALMA TOP GO · Barcelona Chinese Wholesale Hot Picks
+      </footer>
+    </div>
+  );
+}
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<AlmaTopGoWebsite />);
+    </script>
+</body>
+</html>
